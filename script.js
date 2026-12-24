@@ -1,6 +1,7 @@
 const canvas = document.querySelector('#canvas');
 const canvasCtx = canvas.getContext('2d');
 const youtubeEmbed = document.querySelector('#youtubeEmbed');
+const loadButton = document.querySelector('#loadButton');
 
 const youtubeInput = document.querySelector('#youtubeLink');
 let youtubeID;
@@ -31,7 +32,7 @@ hueSlider.addEventListener("input", (event) => {
     hueOffset = Number(hueSlider.value);
 })
 
-playButton.addEventListener("click", (event) => {
+loadButton.addEventListener("click", (event) => {
     if (youtubeInput.value != currentVideo || !currentVideo) {
         currentVideo = toYouTubeEmbedUrl(youtubeInput.value);
         youtubeEmbed.src = currentVideo;
