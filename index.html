@@ -27,31 +27,33 @@
                     <img src=".\images\FireplaceSide.png" id="fireplaceRight">
                 </div>
             </div>
-            <iframe id="youtubeEmbed" src="" referrerpolicy="strict-origin-when-cross-origin" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p id="hint" hidden>Click in the dotted box to select the stocking's location.</p>
         </div>
-
+        
         <div id="settings">
-             <div class="settingSlider">
+            <div class="settingSlider">
                 <label for="amplitudeSlider">Amplitude: </label>
                 <output for="amplitudeSlider" id="amplitudeOutput" class="settingOutput">1</output>
                 <input type="range" min=".1" max="10" value="1" step="0.1" id="amplitudeSlider" oninput="amplitudeOutput.value = this.value">    
             </div>
-        <br>
-
+            <br>
+            
             <div class="settingSlider">
                 <label for="gapSlider">Gap Width: </label>
                 <output for="gapSlider" id="gapOutput" class="settingOutput">0</output>
                 <input type="range" min="0" max="20" step="1" id="gapSlider" value="0" oninput="gapOutput.value = this.value">
             </div>
             <br>
-            <p>How to use: 1. Find the song on Youtube.
+            <p id="instructions">How to use: 1. Find the song on Youtube.
                 <br> 2. Right click on the video and copy the url.
                 <br> 3. Paste it into the box and press Load Video.
                 <br> 4. If the tab appears, select it, otherwise do your browser window. Make sure that audio is enabled.
                 <br> 5. Play the video and enjoy!
                 <br> Note: a Chromium browser is required for audio capture, which is necessary for the visulaizer to function.</p>
-
-            <button id="stockingButton">Add a Stocking!</button>
+                
+                <button id="stockingButton">Add a Stocking!</button>
+                <br>
+            <iframe style="padding-top: 5%" id="youtubeEmbed" src="" referrerpolicy="strict-origin-when-cross-origin" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
     </div>
 

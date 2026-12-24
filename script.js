@@ -25,6 +25,7 @@ const messageInput = document.querySelector('#messageInput');
 const readMessage = document.querySelector('#readMessage');
 const readName = document.querySelector('#readName');
 const closeButton = document.querySelector('#closeButton');
+const hint = document.querySelector('#hint');
 
 const stockingButton = document.querySelector('#stockingButton');
 
@@ -67,6 +68,7 @@ function stopPlacing () {
     stockingArea.classList.remove("placing");
     stockingButton.hidden = false;
     cancelButton.hidden = true;
+    hint.hidden = true;
 }
 
 formCancel.addEventListener("click", (event) => {
@@ -124,6 +126,7 @@ stockingButton.addEventListener("click", (event) => {
     stockingArea.classList.add("placing");
     stockingButton.hidden = true;
     cancelButton.hidden = false;
+    hint.hidden = false;
 })
 
 stockingArea.addEventListener("click", (event) => {
