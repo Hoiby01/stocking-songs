@@ -9,7 +9,7 @@ let currentVideo;
 
 let audioCtx;
 let source;
-let analyzer;``
+let analyzer;
 let data;
 
 const amplitudeSlider = document.querySelector('#amplitudeSlider');
@@ -83,8 +83,6 @@ async function captureAudio () {
 }
 
 function draw () {
-    canvas.width = screen.width;
-    canvas.height = screen.height;
     analyzer.getByteFrequencyData(data);
         
     canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
