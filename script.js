@@ -1,7 +1,32 @@
+const firebaseConfig = {
+    apiKey: "AIzaSyDILvtYfueb6L1-rMErnhIvauGiWl07LKA",
+    authDomain: "stocking-songs.firebaseapp.com",
+    databaseURL: "https://stocking-songs-default-rtdb.firebaseio.com",
+    projectId: "stocking-songs",
+    storageBucket: "stocking-songs.firebasestorage.app",
+    messagingSenderId: "844069565448",
+    appId: "1:844069565448:web:75ec969722b66f45cdcdbd"
+};
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("stockings");
+
 const canvas = document.querySelector('#canvas');
 const canvasCtx = canvas.getContext('2d');
 const youtubeEmbed = document.querySelector('#youtubeEmbed');
 const loadButton = document.querySelector('#loadButton');
+const stockingArea = document.querySelector('#stockingArea');
+const writeBox = document.querySelector('#writeBox');
+const cancelButton = document.querySelector('#cancelButton');
+const formCancel = document.querySelector('#formCancel');
+const form = document.querySelector('#form');
+const nameInput = document.querySelector('#nameInput');
+const messageInput = document.querySelector('#messageInput');
+const readMessage = document.querySelector('#readMessage');
+const readName = document.querySelector('#readName');
+const closeButton = document.querySelector('#closeButton');
+
+const stockingButton = document.querySelector('#stockingButton');
 
 const youtubeInput = document.querySelector('#youtubeLink');
 let youtubeID;
@@ -12,6 +37,11 @@ let source;
 let analyzer;
 let data;
 
+let placing = false;
+let tapX = 0;
+let tapY = 0;
+let stockingCount = 0;
+
 const amplitudeSlider = document.querySelector('#amplitudeSlider');
 const gapSlider = document.querySelector('#gapSlider');
 const hueSlider = document.querySelector('#hueOffsetSlider');
@@ -20,16 +50,96 @@ let barAmplitudeMultiplier = 1;
 let gapWidth = 0;
 let hueOffset = 0;
 
+closeButton.addEventListener("click", (event) => {
+    readBox.close();
+})
+
+cancelButton.addEventListener("click", (event) => {
+    stopPlacing();
+})
+
+function stopPlacing () {
+    placing = false;
+    stockingArea.classList.remove("placing");
+    stockingButton.hidden = false;
+    cancelButton.hidden = true;
+}
+
+formCancel.addEventListener("click", (event) => {
+    writeBox.close();
+})
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    notebook.push({
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        song: currentVideo,
+        amplitude: Number(barAmplitudeMultiplier),
+        gapwidth: Number(gapWidth),
+        x: tapX,
+        y: tapY
+    })
+
+    messageInput.value = "";
+    writeBox.close();
+});
+
+function showStocking(stocking) {
+    const image = document.createElement("img");
+    image.src = "./images/Stocking.png";
+    image.className = "stocking";
+    image.style.left = stocking.x + "%";
+    image.style.top = stocking.y + "%";
+
+    stockingArea.appendChild(image);
+
+    stockingCount += 1;
+    
+    image.addEventListener("click", function () {
+        console.log("clicked on stocking");
+        readMessage.textContent = stocking.message;
+        readName.textContent = stocking.name;
+        youtubeInput.value = stocking.song;
+        captureAudio();
+        youtubeEmbed.src = stocking.song;
+        amplitudeSlider.value = stocking.amplitude;
+        amplitudeSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        gapSlider.value = stocking.gapwidth;
+        gapSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        readBox.showModal();
+    })
+}
+
+notebook.on("child_added", function (snapshot) {
+    showStocking(snapshot.val());
+})
+
+stockingButton.addEventListener("click", (event) => {
+    placing = true;
+    stockingArea.classList.add("placing");
+    stockingButton.hidden = true;
+    cancelButton.hidden = false;
+})
+
+stockingArea.addEventListener("click", (event) => {
+    if (!placing) return;
+
+    const box = stockingArea.getBoundingClientRect();
+    tapX = Math.round((event.clientX - box.left) / box.width * 100);
+    tapY = Math.round((event.clientY - box.top) / box.height * 100);
+
+    console.log("placed");
+    stopPlacing();
+    writeBox.showModal();
+});
+
 amplitudeSlider.addEventListener("input", (event) => {
     barAmplitudeMultiplier = amplitudeSlider.value;
-})
+});
 
 gapSlider.addEventListener("input", (event) => {
     gapWidth = gapSlider.value;
-})
-
-hueSlider.addEventListener("input", (event) => {
-    hueOffset = Number(hueSlider.value);
 })
 
 loadButton.addEventListener("click", (event) => {

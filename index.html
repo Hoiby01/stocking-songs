@@ -48,6 +48,35 @@
             <button id="stockingButton">Add a Stocking!</button>
         </div>
     </div>
+
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>Leave a Preset!</h2>
+
+            <p>Preset Details</p>
+            <label for="nameInput">Your Name</label>
+            <input id="nameInput" type="text" maxlength="30" required>
+            <br>
+            <label for="messageInput">Your Message</label>
+            <br>
+            <textarea id="messageInput" maxlength="200" row="4" required></textarea>
+            <p>This will send your song and current settings with the message.</p>
+
+            <button type="submit">Submit</button>
+            <button type="button" id="formCancel">Cancels</button>
+        </form>
+    </dialog>
+    
+    <dialog id="readBox">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">Close</button>
+    </dialog>
+
+    <button id="cancelButton" hidden>Cancel</button>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
     <script src=".\script.js"></script>
 </body>
 </html>
