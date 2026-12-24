@@ -92,7 +92,7 @@ function draw () {
     const barWidth = (canvas.width - data.length * gapWidth) / data.length;
         
     for (let i = 0; i < data.length; i++) {
-    canvasCtx.fillStyle = `hsl(${i / data.length * 360 + hueOffset}, 80%, 60%)`;
+    canvasCtx.fillStyle = `hsl(${i / data.length * 360}, 80%, 60%)`;
     
     canvasCtx.fillRect(barWidth * i + (gapWidth * i), data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     }
