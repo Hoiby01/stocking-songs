@@ -108,3 +108,19 @@ function draw () {
     }
     requestAnimationFrame(draw);
 }
+
+function getVolume (data) {
+    let dataTotal = 0;
+    for (i = 0; i < data.length; i++) {
+        dataTotal += data[i];
+    }
+    currentVolume = dataTotal / data.length;
+}
+
+function remap(value, inMin, inMax, outMin, outMax) {
+    return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+}
+
+function calculateCanvasScaleMultiplier () {
+    return remap(currentVolume, 0, 200, .5, 1.5);
+}
