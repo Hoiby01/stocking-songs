@@ -15,9 +15,9 @@ const amplitudeSlider = document.querySelector('#aplitudeSlider');
 const gapSlider = document.querySelector('#gapSlider');
 const hueSlider = document.querySelector('#hueOffsetSlider');
 
-let barAmplitudeMultiplier;
-let gapWidth;
-let hueOffset;
+let barAmplitudeMultiplier = 1;
+let gapWidth = 0;
+let hueOffset = 0;
 
 amplitudeSlider.addEventListener("input", (event) => {
     barAmplitudeMultiplier = amplitudeSlider.value;
@@ -75,6 +75,8 @@ async function captureAudio () {
 
     data = new Uint8Array(analyzer.frequencyBinCount);
 
+    audioCtx.resume();
+    
     console.log(data);
     requestAnimationFrame(draw);
 }
@@ -103,6 +105,6 @@ function draw () {
     canvasCtx.fillStyle = `hsl(${i / data.length * 360 + hueOffset}, 80%, 60%)`;
     
     canvasCtx.fillRect(barWidth * i + (gapWidth * i), data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
-    requestAnimationFrame(draw);
     }
+    requestAnimationFrame(draw);
 }
