@@ -50,6 +50,8 @@ let barAmplitudeMultiplier = 1;
 let gapWidth = 0;
 let hueOffset = 0;
 
+let capturedAudio = false;
+
 closeButton.addEventListener("click", (event) => {
     readBox.close();
 })
@@ -165,16 +167,19 @@ function toYouTubeEmbedUrl(input) {
 }
 
 async function captureAudio () {
-    const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: true,
-        audio: true
-    });
-    const audioTracks = stream.getAudioTracks();
-
-    if (audioTracks.length === 0) {
-        alert('No audio track found. Make sure to check "Share tab audio" in the prompt.');
-        stream.getTracks().forEach(track => track.stop());
-        return;
+    if (!capturedAudio) {
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: true
+        });
+        const audioTracks = stream.getAudioTracks();
+    
+        if (audioTracks.length === 0) {
+            alert('No audio track found. Make sure to check "Share tab audio" in the prompt.');
+            stream.getTracks().forEach(track => track.stop());
+            return;
+        }
+        capturedAudio = true;
     }
 
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
