@@ -29,6 +29,7 @@ img {
     display: flex;
     justify-content: space-between;
     width: 100%;
+    pointer-events: none;
 }
 
 #canvas {
@@ -43,4 +44,20 @@ img {
 
 #column1 {
     pointer-events: none;
+}
+
+#playBackButtons {
+    pointer-events: none;
+}
+
+#youtubeLink {
+    pointer-events: auto;
+}
+
+#loadButton {
+    pointer-events: auto;
+}
+
+#youtubeEmbed {
+    pointer-events: auto;
 }
