@@ -90,7 +90,7 @@ function draw () {
     const barWidth = (canvas.width - data.length * gapWidth) / data.length;
         
     for (let i = 0; i < data.length; i++) {
-    canvasCtx.fillStyle = rgb(255, 153, 0);
+    canvasCtx.fillStyle = `rgb(255, 153, 0)`;
     
     canvasCtx.fillRect(barWidth * i + (gapWidth * i), canvas.height - data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     }
