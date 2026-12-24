@@ -206,6 +206,8 @@ function draw () {
         
     for (let i = 0; i < data.length; i++) {
     canvasCtx.fillStyle = `rgb(255, 153, 0)`;
+
+    console.log(data);
     
     canvasCtx.fillRect(barWidth * i + (gapWidth * i), canvas.height - data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     }
