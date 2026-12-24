@@ -47,7 +47,7 @@ async function captureAudio () {
 
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     source = audioCtx.createMediaStreamSource(stream);
-    analyser = audioCtx.createAnalyser();
+    analyzer = audioCtx.createAnalyser();
 
     source.connect(analyzer);
     analyzer.fftSize = 128;
@@ -55,4 +55,10 @@ async function captureAudio () {
     data = new Uint8Array(analyzer.frequencyBinCount);
 
     console.log(data);
+    requestAnimationFrame(draw);
+}
+
+function draw () {
+    console.log(data);
+    requestAnimationFrame(draw);
 }
