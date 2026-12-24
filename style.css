@@ -36,3 +36,7 @@ img {
     top: 200px;
     left: 150px;
 }
+
+#pageContents {
+    display: flex;
+}

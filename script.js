@@ -11,6 +11,26 @@ let source;
 let analyzer;
 let data;
 
+const amplitudeSlider = document.querySelector('#aplitudeSlider');
+const gapSlider = document.querySelector('#gapSlider');
+const hueSlider = document.querySelector('#hueOffsetSlider');
+
+let barAmplitudeMultiplier;
+let gapWidth;
+let hueOffset;
+
+amplitudeSlider.addEventListener("input", (event) => {
+    barAmplitudeMultiplier = amplitudeSlider.value;
+})
+
+gapSlider.addEventListener("input", (event) => {
+    gapWidth = gapSlider.value;
+})
+
+hueSlider.addEventListener("input", (event) => {
+    hueOffset = Number(hueSlider.value);
+})
+
 playButton.addEventListener("click", (event) => {
     if (youtubeInput.value != currentVideo || !currentVideo) {
         currentVideo = toYouTubeEmbedUrl(youtubeInput.value);
@@ -60,6 +80,29 @@ async function captureAudio () {
 }
 
 function draw () {
-    console.log(data);
+    canvas.width = screen.width;
+    canvas.height = screen.height;
+    analyzer.getByteFrequencyData(data);
+        
+    canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+        
+    canvasCtx.translate(0, canvas.height);
+    canvasCtx.scale(1, -1);
+        
+    //Set canvas size by volume
+    getVolume(data);
+    let canvasScale = calculateCanvasScaleMultiplier();
+    console.log(canvasScale);
+    canvasCtx.translate(canvas.width / 2, canvas.height / 2);
+    canvasCtx.scale(canvasScale, canvasScale);
+    canvasCtx.translate(-canvas.width / 2, -canvas.height / 2);
+
+    const barWidth = (canvas.width - data.length * gapWidth) / data.length;
+        
+    for (let i = 0; i < data.length; i++) {
+    canvasCtx.fillStyle = `hsl(${i / data.length * 360 + hueOffset}, 80%, 60%)`;
+    
+    canvasCtx.fillRect(barWidth * i + (gapWidth * i), data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     requestAnimationFrame(draw);
+    }
 }
