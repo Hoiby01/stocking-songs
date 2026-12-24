@@ -12,7 +12,7 @@ let source;
 let analyzer;``
 let data;
 
-const amplitudeSlider = document.querySelector('#aplitudeSlider');
+const amplitudeSlider = document.querySelector('#amplitudeSlider');
 const gapSlider = document.querySelector('#gapSlider');
 const hueSlider = document.querySelector('#hueOffsetSlider');
 
