@@ -38,6 +38,7 @@ async function captureAudio () {
         video: true,
         audio: true
     });
+    const audioTracks = stream.getAudioTracks();
 
     if (audioTracks.length === 0) {
         alert('No audio track found. Make sure to check "Share tab audio" in the prompt.');
