@@ -8,7 +8,7 @@ let currentVideo;
 
 let audioCtx;
 let source;
-let analyzer;
+let analyzer;``
 let data;
 
 const amplitudeSlider = document.querySelector('#aplitudeSlider');
@@ -87,17 +87,6 @@ function draw () {
     analyzer.getByteFrequencyData(data);
         
     canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
-        
-    canvasCtx.translate(0, canvas.height);
-    canvasCtx.scale(1, -1);
-        
-    //Set canvas size by volume
-    getVolume(data);
-    let canvasScale = calculateCanvasScaleMultiplier();
-    console.log(canvasScale);
-    canvasCtx.translate(canvas.width / 2, canvas.height / 2);
-    canvasCtx.scale(canvasScale, canvasScale);
-    canvasCtx.translate(-canvas.width / 2, -canvas.height / 2);
 
     const barWidth = (canvas.width - data.length * gapWidth) / data.length;
         
@@ -107,20 +96,4 @@ function draw () {
     canvasCtx.fillRect(barWidth * i + (gapWidth * i), data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     }
     requestAnimationFrame(draw);
-}
-
-function getVolume (data) {
-    let dataTotal = 0;
-    for (i = 0; i < data.length; i++) {
-        dataTotal += data[i];
-    }
-    currentVolume = dataTotal / data.length;
-}
-
-function remap(value, inMin, inMax, outMin, outMax) {
-    return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
-}
-
-function calculateCanvasScaleMultiplier () {
-    return remap(currentVolume, 0, 200, .5, 1.5);
 }
