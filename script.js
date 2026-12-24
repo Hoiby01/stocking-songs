@@ -36,6 +36,8 @@ let audioCtx;
 let source;
 let analyzer;
 let data;
+let stream;
+let audioTracks;
 
 let placing = false;
 let tapX = 0;
@@ -167,12 +169,12 @@ function toYouTubeEmbedUrl(input) {
 }
 
 async function captureAudio () {
-    if (!capturedAudio) {
-        const stream = await navigator.mediaDevices.getDisplayMedia({
+    if (!capturedAudio || !stream) {
+        stream = await navigator.mediaDevices.getDisplayMedia({
             video: true,
             audio: true
         });
-        const audioTracks = stream.getAudioTracks();
+        audioTracks = stream.getAudioTracks();
     
         if (audioTracks.length === 0) {
             alert('No audio track found. Make sure to check "Share tab audio" in the prompt.');
