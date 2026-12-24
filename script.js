@@ -6,11 +6,18 @@ const youtubeInput = document.querySelector('#youtubeLink');
 let youtubeID;
 let currentVideo;
 
+let audioCtx;
+let source;
+let analyzer;
+let data;
+
 playButton.addEventListener("click", (event) => {
     if (youtubeInput.value != currentVideo || !currentVideo) {
         currentVideo = toYouTubeEmbedUrl(youtubeInput.value);
         youtubeEmbed.src = currentVideo;
         console.log(currentVideo)
+        captureAudio();
+
     }
 })
 
@@ -24,4 +31,28 @@ function toYouTubeEmbedUrl(input) {
   }
 
   return null; // Invalid YouTube URL
+}
+
+async function captureAudio () {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: true
+    });
+
+    if (audioTracks.length === 0) {
+        alert('No audio track found. Make sure to check "Share tab audio" in the prompt.');
+        stream.getTracks().forEach(track => track.stop());
+        return;
+    }
+
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    source = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+
+    source.connect(analyzer);
+    analyzer.fftSize = 128;
+
+    data = new Uint8Array(analyzer.frequencyBinCount);
+
+    console.log(data);
 }
