@@ -1,6 +1,17 @@
 body {
     text-align: center;
     font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: #c9b698;
+}
+
+h1 {
+    color: rgb(201, 29, 29);
+    font-size: 40px;
+}
+
+h2 {
+    color: rgb(45, 150, 45);
+    font-size: 30px;
 }
 
 img {
@@ -25,6 +36,7 @@ img {
     gap: 0;
     width: fit-content;
     position: relative;
+    background-color: black;
 }
 
 #fireplaceContainer img {
@@ -78,4 +90,5 @@ img {
     position: absolute;
     transform: translate(-50%);
     z-index: 3;
+    width: 7%;
 }
