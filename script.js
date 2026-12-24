@@ -92,7 +92,7 @@ function draw () {
     for (let i = 0; i < data.length; i++) {
     canvasCtx.fillStyle = `hsl(${i / data.length * 360}, 80%, 60%)`;
     
-    canvasCtx.fillRect(barWidth * i + (gapWidth * i), data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
+    canvasCtx.fillRect(barWidth * i + (gapWidth * i), canvas.height - data[i] * barAmplitudeMultiplier, barWidth, data[i] * barAmplitudeMultiplier);
     }
     requestAnimationFrame(draw);
 }
