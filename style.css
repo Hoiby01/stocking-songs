@@ -1,0 +1,38 @@
+body {
+    text-align: center;
+}
+
+img {
+    padding: 0px;
+    margin: 0px;
+}
+
+#stockingArea {
+    width: fit-content;
+    height: auto;
+}
+
+#fireplaceContainer {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: fit-content;
+    position: relative;
+}
+
+#fireplaceContainer img {
+    display: block;
+}
+
+#fireplaceSides {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+#canvas {
+    position: absolute;
+    top: 200px;
+    left: 150px;
+}

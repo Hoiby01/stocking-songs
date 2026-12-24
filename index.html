@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Stocking Songs</title>
+</head>
+<body>
+    <h1>Stocking Songs</h1>
+    <h2>A fireplace audio visualizer with preset sharing.</h2>
+    <div id="playBackButtons">
+        <label for="youtubeLink">YouTube Link of Song</label>
+        <input type="text" id="youtubeLink">
+    </div>
+    <div id="fireplaceContainer">
+        <canvas id="canvas" width="400" height="300"></canvas>
+        <div id="stockingArea">
+            <img src=".\images\FireplaceTop.png">
+        </div>
+        <div id="fireplaceSides">
+            <img src=".\images\FireplaceSide.png" id="fireplaceLeft">
+            <img src=".\images\FireplaceSide.png" id="fireplaceRight">
+        </div>
+    </div>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/_t8HWppY4T0?si=WF_GkUKtYTh-yr7x" referrerpolicy="strict-origin-when-cross-origin" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <script src=".\script.js"></script>
+</body>
+</html>
